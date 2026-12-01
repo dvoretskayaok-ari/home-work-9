@@ -194,17 +194,40 @@ body {
 }
 
 .work__media {
+    position: relative;
     width: 100%;
-    aspect-ratio: 1110 / 600;
+    max-width: 1110px;
+    height: 600px;
     margin: 60px auto 100px;
+    overflow: hidden;
 }
 
-.work__media iframe {
+.work__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.work__img {
     display: block;
     width: 100%;
     height: 100%;
-    border: 0;
+    max-width: 100%;
+    object-fit: cover;
 }
+
+.work__button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    cursor: pointer;
+}
+
 
 .footer {
     background-color: var(--accent-color);
